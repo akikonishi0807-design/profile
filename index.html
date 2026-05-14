@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>あきこ のプロフィール</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;700;900&family=Nunito:wght@700;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #FFF5F0;
+    font-family: 'Zen Maru Gothic', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 32px 16px 48px;
+  }
+
+  .card {
+    background: #fff;
+    border-radius: 24px;
+    border: 2px solid #F4C0D1;
+    width: 100%;
+    max-width: 360px;
+    overflow: hidden;
+  }
+
+  /* ヘッダー */
+  .header {
+    background: #FAECE7;
+    padding: 28px 24px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+  }
+
+  .deco { position: absolute; border-radius: 50%; }
+  .deco.d1 { width: 40px; height: 40px; background: #F5C4B3; top: 12px; left: 12px; opacity: 0.6; }
+  .deco.d2 { width: 24px; height: 24px; background: #F0997B; top: 16px; right: 20px; opacity: 0.4; }
+  .deco.d3 { width: 16px; height: 16px; background: #EF9F27; bottom: 12px; right: 36px; opacity: 0.5; }
+
+  .robot {
+    width: 72px;
+    height: 60px;
+    background: #fff;
+    border: 2px solid #D85A30;
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    gap: 6px;
+    margin-bottom: 12px;
+    animation: float 3s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+  }
+
+  .antenna {
+    position: absolute;
+    top: -16px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .antenna .ball { width: 10px; height: 10px; background: #EF9F27; border-radius: 50%; }
+  .antenna .stem { width: 2px; height: 10px; background: #EF9F27; }
+
+  .eyes { display: flex; gap: 10px; }
+  .eye {
+    width: 18px; height: 18px;
+    background: #FBEAF0;
+    border: 1.5px solid #D4537E;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .eye::after {
+    content: '';
+    width: 8px; height: 8px;
+    background: #D4537E;
+    border-radius: 50%;
+  }
+  .mouth {
+    width: 28px; height: 10px;
+    border-bottom: 2px solid #D85A30;
+    border-left: 2px solid #D85A30;
+    border-right: 2px solid #D85A30;
+    border-radius: 0 0 12px 12px;
+  }
+
+  .name-ja {
+    font-size: 36px;
+    font-weight: 900;
+    color: #993C1D;
+    letter-spacing: 4px;
+    line-height: 1;
+  }
+  .name-en {
+    font-family: 'Nunito', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #D85A30;
+    letter-spacing: 6px;
+    margin-top: 4px;
+  }
+
+  /* 波線 */
+  .wave { width: 100%; height: 12px; background: #FAECE7; }
+  .wave svg { width: 100%; height: 100%; display: block; }
+
+  /* プロフィール項目 */
+  .items {
+    padding: 20px 24px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 16px;
+    background: #FBEAF0;
+    border-radius: 14px;
+    border: 1px solid #F4C0D1;
+    animation: fadeUp 0.5s ease both;
+  }
+  .item:nth-child(1) { animation-delay: 0.1s; }
+  .item:nth-child(2) { animation-delay: 0.2s; }
+  .item:nth-child(3) { animation-delay: 0.3s; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .item-icon {
+    font-size: 24px;
+    flex-shrink: 0;
+    line-height: 1.2;
+  }
+  .item-content { flex: 1; }
+  .item-label {
+    font-size: 11px;
+    color: #D85A30;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 3px;
+  }
+  .item-value {
+    font-size: 15px;
+    font-weight: 700;
+    color: #712B13;
+    line-height: 1.5;
+  }
+
+  /* フッター */
+  .footer {
+    padding: 16px;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    border-top: 1px solid #F4C0D1;
+  }
+  .star { color: #EF9F27; font-size: 18px; }
+  .heart { color: #D4537E; font-size: 20px; }
+  .star.sm { font-size: 13px; }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="header">
+    <div class="deco d1"></div>
+    <div class="deco d2"></div>
+    <div class="deco d3"></div>
+    <div class="robot">
+      <div class="antenna"><div class="ball"></div><div class="stem"></div></div>
+      <div class="eyes"><div class="eye"></div><div class="eye"></div></div>
+      <div class="mouth"></div>
+    </div>
+    <div class="name-ja">あきこ</div>
+    <div class="name-en">A &nbsp; K &nbsp; I &nbsp; K &nbsp; O</div>
+  </div>
+
+  <div class="wave">
+    <svg viewBox="0 0 400 12" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <rect width="400" height="12" fill="#FAECE7"/>
+      <path d="M0 6 Q25 2 50 6 Q75 10 100 6 Q125 2 150 6 Q175 10 200 6 Q225 2 250 6 Q275 10 300 6 Q325 2 350 6 Q375 10 400 6" fill="none" stroke="#F5C4B3" stroke-width="1.5"/>
+    </svg>
+  </div>
+
+  <div class="items">
+    <div class="item">
+      <div class="item-icon">🎂</div>
+      <div class="item-content">
+        <div class="item-label">BIRTHDAY</div>
+        <div class="item-value">8月7日</div>
+      </div>
+    </div>
+    <div class="item">
+      <div class="item-icon">🍣</div>
+      <div class="item-content">
+        <div class="item-label">FAVORITE FOOD</div>
+        <div class="item-value">お寿司・いちご・タルト</div>
+      </div>
+    </div>
+    <div class="item">
+      <div class="item-icon">🎵</div>
+      <div class="item-content">
+        <div class="item-label">HOBBY</div>
+        <div class="item-value">音楽を聴くこと、だらだらすること</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span class="star">★</span>
+    <span class="star sm">★</span>
+    <span class="heart">♥</span>
+    <span class="star sm">★</span>
+    <span class="star">★</span>
+  </div>
+</div>
+
+</body>
+</html>
